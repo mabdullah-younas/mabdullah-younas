@@ -55,4 +55,4 @@ I build reproducible, mathematically grounded machine learning and statistical s
 
 - **GitHub:** [github.com/mabdullah-younas](https://github.com/mabdullah-younas)
 - **Email:** `mabdullah.younasr@gmail.com`
-- **LinkedIn:** *(add your LinkedIn profile URL here)*
+- **LinkedIn:** (www.linkedin.com/in/muhammad-abdullah-younas-a1b792282).
