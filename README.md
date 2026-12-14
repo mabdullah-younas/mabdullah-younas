@@ -1,53 +1,61 @@
 # Muhammad Abdullah Younas
 
-**BS Data Science Student** · Applied Machine Learning · Medical AI · Statistical Modeling · AI Systems Engineering
+**BS Data Science** · Medical AI · Applied Statistics · Big Data Anomaly Detection · Geospatial & Causal Modeling
 
-I build reproducible, mathematically grounded machine learning and statistical systems with an emphasis on **medical AI**, **clinical and healthcare analytics**, **large-scale anomaly detection**, and **interpretable predictive modeling**. My work prioritizes data integrity, leakage-free validation, probability calibration, automated testing, and explicit documentation of methodological limitations.
-
----
-
-## Technical Focus Areas
-
-- **Medical AI & Clinical Decision Support:** Local-first multimodal pathology workflows (Ollama / Vision-Language Models), deterministic clinical validation layers, Mamdani fuzzy-logic triage, and graph-based emergency routing.
-- **Big Data & Anomaly Detection:** Medallion Parquet architectures (Polars / PyArrow), strictly past-only temporal feature engineering, robust statistical baselines (MAD / rolling Z-scores), and hybrid unsupervised ML ensembles.
-- **Applied Statistics & Algorithmic Fairness:** Non-parametric & parametric inference with Benjamini-Hochberg FDR control, multivariable binary/multinomial logistic regression diagnostics (VIF, adjusted ORs, Cook's distance), probability calibration (Brier / ECE), and demographic fairness auditing.
-- **Software & AI Application Engineering:** FastAPI, Pydantic v2, Streamlit, React/TypeScript, modular R/Shiny, Express/MongoDB REST APIs, and `pytest`-verified pipelines.
+I build reproducible, mathematically grounded data science and AI systems across **clinical & healthcare AI**, **large-scale anomaly detection**, **satellite remote sensing & causal impact evaluation**, and **applied statistical modeling**. Previously a **Data Science Intern (2025)** with the *Upscaling of Green Pakistan Programme (UGPP)*, Ministry of Climate Change and Environmental Coordination.
 
 ---
 
-## Featured Repositories
+## Portfolio at a Glance
+
+| Project | Domain | Core Methods & Engineering |
+|---|---|---|
+| [`crc-pathassist`](https://github.com/mabdullah-younas/crc-pathassist) | Medical AI & Pathology | Local Gemma 4 (`ollama`), two-call anti-anchoring pipeline, deterministic `pT` & concordance validators, Pydantic v2, FastAPI, React 19 |
+| [`vegetation-monitoring`](https://github.com/mabdullah-younas/vegetation-monitoring) | Earth Observation & Causal Inference | Sentinel-2 L2A Harmonized + Google Earth Engine, BACI Difference-in-Differences (bootstrap CIs), Mann–Kendall/Pettitt trends, RESTREND climate attribution, dual-mode Streamlit |
+| [`covid-anomaly-big-data`](https://github.com/mabdullah-younas/covid-anomaly-big-data) | Big Data & Anomaly Detection | 1.70M HHS hospital records, Polars/Zstd Parquet Medallion (`-87.9%`), past-only `shift(1)` features, hybrid Robust Z + Isolation Forest/LOF, synthetic shock validation |
+| [`pakistan-heart-disease-analytics`](https://github.com/mabdullah-younas/pakistan-heart-disease-analytics) | Applied Statistics & Clinical ML | Uncovered `58.2%` duplicate-row leakage (`368 → 154` unique), BH-FDR inference, low-VIF Logit/MNLogit (`max VIF = 1.89`), 5-fold CV, 4-module R/Shiny app |
+| [`employee-attrition-statistical-modeling`](https://github.com/mabdullah-younas/employee-attrition-statistical-modeling) | Statistical Modeling & Fairness | Mann–Whitney/Chi-square + BH-FDR, multivariable Logit (McFadden $R^2 = 0.253$), calibrated 5-fold CV (`ECE = 0.023`), EEOC four-fifths & Equalized Odds audit |
+| [`smart-health-emergency-triage`](https://github.com/mabdullah-younas/smart-health-emergency-triage) | Computational Healthcare & Search | Pure-NumPy Mamdani fuzzy triage (`729/729` rules, 0 dead zones) + provably admissible/consistent A\* vs. Dijkstra routing (`-49.99%` node expansions) |
+
+---
+
+## Featured Projects by Domain
 
 ### Medical AI & Computational Healthcare
+- **[`crc-pathassist`](https://github.com/mabdullah-younas/crc-pathassist)** — Privacy-preserving, offline colorectal cancer pathology research prototype running `gemma4:e4b` locally via Ollama. Decouples visual morphology extraction (Call 1) from staging concordance (Call 2) to mitigate anchoring bias, enforces Pydantic v2 schemas and deterministic Python `pT` consistency checks, and verifies core logic + temp-file cleanup with `19` passing `pytest` tests.
+- **[`smart-health-emergency-triage`](https://github.com/mabdullah-younas/smart-health-emergency-triage)** — Modular clinical decision-support prototype pairing a complete $3^6 = 729$-rule Mamdani fuzzy inference engine (with vital-sign sensitivity analysis) and a from-scratch A\* ambulance routing engine verified against Dijkstra's algorithm (`100%` exact optimal cost match, `0` heuristic consistency/admissibility violations).
 
-- **[`crc-pathassist`](https://github.com/mabdullah-younas/crc-pathassist)** — Local-first, privacy-preserving colorectal cancer pathology research prototype powered by `gemma4:e4b` via Ollama. Implements a two-call anti-anchoring inference pipeline, deterministic Python `pT` consistency & indeterminate-concordance validators, Pydantic v2 schemas, CAP/AJCC risk tiering, and a React 19 + FastAPI interface (`19` passing `pytest` tests; research prototype only).
-- **[`smart-health-emergency-triage`](https://github.com/mabdullah-younas/smart-health-emergency-triage)** — Clean-room computational healthcare prototype combining a pure-NumPy Mamdani Fuzzy Inference System (complete $3^6 = 729$-rule base, zero dead zones, vital-sign sensitivity curves) with a provably admissible and consistent A\* ambulance routing engine verified against Dijkstra's algorithm (`100%` exact optimal cost match, `49.99%` average node-expansion reduction across 30 urban dispatch scenarios).
+### Earth Observation & Quasi-Experimental Impact Evaluation
+- **[`vegetation-monitoring`](https://github.com/mabdullah-younas/vegetation-monitoring)** — End-to-end Sentinel-2 (`S2_SR_HARMONIZED`) and Google Earth Engine remote sensing suite monitoring afforestation recovery across four Punjab districts ($26{,}592\text{ km}^2$) and targeted UGPP plantation polygons (2019–2025). Combines radiometrically scaled spectral indices (NDVI, EVI, SAVI, MSAVI2, NDMI, NBR, LAI), BACI Difference-in-Differences against unplanted $500\text{–}2000\text{ m}$ control buffer rings, Mann–Kendall/Theil–Sen/Pettitt trend tests, RESTREND climate attribution (CHIRPS + ERA5-Land), and a dual-mode offline/live Streamlit dashboard.
 
 ### Big Data Engineering & Anomaly Detection
+- **[`covid-anomaly-big-data`](https://github.com/mabdullah-younas/covid-anomaly-big-data)** — Medallion Parquet pipeline in Polars processing `1,698,334 × 94` U.S. HHS/CDC facility-week capacity records (`2020–2024`). Resolves overlapping Friday/Sunday reporting series and `-999999` privacy sentinels, engineers perturbation-verified past-only rolling features, classifies `923,894` hospital-weeks into operational vs. reporting/DQ anomalies, validates hybrid sensitivity on `20,000` synthetic shocks (`88.7%–99.5%` recall on severe/extreme surges), and includes a 6-section Streamlit dashboard.
 
-- **[`Covid_Anomaly_Big_Data`](https://github.com/mabdullah-younas/Covid_Anomaly_Big_Data)** — End-to-end anomaly detection on 1.70M rows of U.S. HHS/CDC hospital capacity reports (`2020–2024`). Features a Polars/Parquet Medallion pipeline (`87.9%` compression), Friday/Sunday series deduplication, `-999999` privacy-sentinel auditing, past-only rolling features, hybrid robust statistical + Isolation Forest detection, synthetic shock validation, and an interactive Streamlit dashboard.
-
-### Applied Statistics, Clinical Modeling & Algorithmic Fairness
-
-- **[`pakistan-heart-disease-analytics`](https://github.com/mabdullah-younas/pakistan-heart-disease-analytics)** — Reproducible statistical inference, clinical risk modeling, and modular R/Shiny analytics on the Open Data Pakistan Heart Patients cohort. Uncovered `58.2%` exact duplicate-row leakage (`368` raw → `154` unique patients), delivering deduplicated BH-FDR inference, low-VIF binary & multinomial logistic regression (`max VIF = 1.89`), leakage-free 5-fold CV benchmarks (`HistGradientBoosting` Mortality ROC-AUC `0.867`), risk-ordered PCA/K-Means phenotypes, and a 4-module R/Shiny dashboard.
-- **[`employee-attrition-statistical-modeling`](https://github.com/mabdullah-younas/employee-attrition-statistical-modeling)** — Applied statistical modeling and demographic fairness audit on the IBM HR Analytics benchmark (`n = 1,470`). Pairs Mann-Whitney $U$ / Chi-square testing with BH-FDR control, multivariable logistic regression (McFadden $R^2 = 0.253$), leakage-free 5-fold CV calibration (`L2 LogisticRegression` ROC-AUC `0.831`, ECE `0.023`), out-of-fold permutation importance, and EEOC four-fifths / Equalized Odds subgroup audits across `Gender`, `AgeGroup`, and `MaritalStatus`.
+### Applied Statistics, Clinical Risk Modeling & Algorithmic Fairness
+- **[`pakistan-heart-disease-analytics`](https://github.com/mabdullah-younas/pakistan-heart-disease-analytics)** — Reproducible statistical inference and linked modular R/Shiny analytics on the Open Data Pakistan Heart Patients cohort. Audited and eliminated `214` exact duplicate rows (`58.2%`) that severely inflated naive CV metrics, delivering deduplicated BH-FDR inference, binary & multinomial logistic regression, leakage-free 5-fold CV (`HistGradientBoosting` Mortality ROC-AUC `0.867`), and risk-ordered PCA/K-Means phenotypes.
+- **[`employee-attrition-statistical-modeling`](https://github.com/mabdullah-younas/employee-attrition-statistical-modeling)** — Statistical inference, calibrated modeling, and subgroup fairness audit on the IBM HR Analytics benchmark (`n = 1,470`). Demonstrates how unweighted L2 Logistic Regression (`ROC-AUC = 0.831`, `ECE = 0.023`) outperforms balanced reweighting on probability calibration, and quantifies Disparate Impact and Equalized Odds across `Gender`, `AgeGroup`, and `MaritalStatus`.
 
 ---
 
-## Research Interests
+## Core Technical Stack
 
-- Trustworthy & privacy-preserving clinical AI (local VLMs, structured clinical verification, uncertainty calibration)
-- Computational pathology and multimodal biomedical data analysis
-- Leakage-free statistical validation, confounding analysis, and algorithmic fairness in high-stakes tabular domains
+| Area | Tools & Methods |
+|---|---|
+| **Languages** | Python, R, TypeScript / JavaScript, SQL |
+| **Data & Big Data** | Polars, Pandas, NumPy, PyArrow, Parquet (Medallion architecture), YAML |
+| **Statistics & Causal Inference** | SciPy, Statsmodels, BH-FDR, Non-parametric Tests, Logit/MNLogit, Difference-in-Differences (BACI), RESTREND, Mann–Kendall / Pettitt |
+| **Machine Learning & Medical AI** | scikit-learn, Probability Calibration, Algorithmic Fairness, Ollama (Local VLMs/LLMs), Pydantic v2 |
+| **Geospatial & Earth Observation** | Google Earth Engine, Sentinel-2 L2A, MODIS LAI, CHIRPS, ERA5-Land, GIS Polygon Hygiene |
+| **Applications & Verification** | FastAPI, Streamlit, R/Shiny (modular), React / Vite, Matplotlib, Seaborn, Plotly, `pytest` |
 
 ---
 
-## Core Technologies
+## Engineering & Research Standards
 
-- **Languages:** Python, R, TypeScript/JavaScript, SQL
-- **Data & Statistics:** Polars, Pandas, NumPy, SciPy, Statsmodels, PyArrow
-- **Machine Learning & AI:** scikit-learn, Ollama (local LLMs/VLMs), Pydantic v2
-- **Applications & Visualization:** FastAPI, Streamlit, R/Shiny, React, Vite, Matplotlib, Seaborn, Plotly
-- **Engineering & Testing:** Git, pytest, YAML configs, virtual environments, REST APIs
+- **Data Integrity First:** Automated deduplication, leakage perturbation checks, sentinel auditing, and strict in-fold preprocessing.
+- **Statistical Rigor:** Effect sizes, confidence intervals, multiple-testing control (BH-FDR), VIF diagnostics, and probability calibration over raw accuracy.
+- **Reproducible by Default:** Relative paths, pinned/bounded environments, scripted data downloaders, offline-runnable test suites, and dual-mode dashboards.
+- **Transparent Limitations:** Explicit separation of observational association vs. causation, synthetic validation vs. real-world ground truth, and research prototypes vs. clinical tools.
 
 ---
 
@@ -55,4 +63,4 @@ I build reproducible, mathematically grounded machine learning and statistical s
 
 - **GitHub:** [github.com/mabdullah-younas](https://github.com/mabdullah-younas)
 - **Email:** `mabdullah.younasr@gmail.com`
-- **LinkedIn:** www.linkedin.com/in/muhammad-abdullah-younas-.
+- **LinkedIn:** [linkedin.com/in/muhammad-abdullah-younas-](https://www.linkedin.com/in/muhammad-abdullah-younas-)
