@@ -1,66 +1,80 @@
 # Muhammad Abdullah Younas
 
-**BS Data Science** · AI Engineering · Medical AI · Time-Series & Causal Modeling · Applied Statistics
+**AI Engineer | Medical AI Research | Computational Pathology**  
+Final-year BS Data Science Student · Air University, Islamabad, Pakistan
 
-I build reproducible, mathematically grounded AI and data science systems across **AI application engineering (RAG & MCP)**, **medical & clinical AI**, **smart-grid time-series forecasting & policy simulation**, **satellite earth observation**, and **large-scale anomaly detection**. Previously a **Data Science Intern (2025)** with the *Upscaling of Green Pakistan Programme (UGPP)*, Ministry of Climate Change and Environmental Coordination.
+I design and evaluate reproducible AI systems across **medical AI and computational pathology**, **LLM/RAG/MCP application engineering**, and **statistical and time-series modelling**. My work emphasizes data integrity, leakage-free validation, deterministic verification layers, and transparent reporting of methodological limitations.
+
+**Supporting expertise:** Reliable AI systems · RAG & MCP servers · Applied statistics · Time-series forecasting · Geospatial analytics
 
 ---
 
-## Flagship Repositories at a Glance
+## Primary Technical Specialization
 
-| Project | Domain | Core Methods & Verified Engineering |
+- **Medical AI & Computational Pathology:** Offline vision-language pathology workflows (Gemma 4 via Ollama), whole-slide patch sampling, deterministic CAP/AJCC validation rules, and clinical risk modelling.
+- **AI Application & Systems Engineering:** Hybrid BM25 + vector retrieval (Reciprocal Rank Fusion), Model Context Protocol (MCP) JSON-RPC 2.0 tool servers, LRU caching, single-flight coalescing, JWT rotation/RBAC, and Dockerized FastAPI/Node.js services.
+- **Statistical & Time-Series Modelling:** Leakage-free cross-validation (including Leave-One-House-Out and chronological splits), SHAP interpretability, Benjamini-Hochberg FDR control, probability calibration, and quasi-experimental causal inference (DiD / BACI).
+
+---
+
+## Three Flagship Projects
+
+### 1. [`crc-pathassist`](https://github.com/mabdullah-younas/crc-pathassist) — Local-First Colorectal Cancer Pathology Research Prototype
+Privacy-preserving histopathology assistant running `gemma4:e4b` locally via Ollama with zero external API calls. Uses a two-stage decoupled architecture (Call 1 images-only morphology; Call 2 text-only concordance) designed to mitigate staging anchoring bias, backed by deterministic Python `pT` consistency & indeterminate-concordance validators, Pydantic v2 schemas, a FastAPI backend, and a React 19 UI (`19` passing `pytest` tests; research prototype only, not clinically validated).
+
+### 2. [`ai-genius`](https://github.com/mabdullah-younas/ai-genius) — Hybrid RAG, MCP Tool Server & AI Backend Platform
+Production-oriented Node.js/Express 5 AI engineering backend combining streaming JSONL Hybrid RAG (Okapi BM25 + 256-d dense hashed vectors with Reciprocal Rank Fusion, `16,986` chunks/s on a 5,000-chunk synthetic benchmark), a native **MCP JSON-RPC 2.0 `stdio` server** and HTTP bridge (`rag_search`, `rag_answer`, `rag_ingest`, `cache_metrics`), two-tier LRU+TTL caching, single-flight request coalescing, SHA-256 JWT refresh-token rotation with replay revocation, Docker Compose, and GitHub Actions CI (`7` passing `node:test` suites).
+
+### 3. [`precon-rebound-forecasting`](https://github.com/mabdullah-younas/precon-rebound-forecasting) — Post-Outage Electricity Rebound Forecasting & DSM Policy Analysis
+8-stage smart-grid research pipeline on 1-minute PRECON residential meter data (`2,756` outage events across `41` active houses). Combines counterfactual baselines, db4 wavelets, leak-free XGBoost + SHAP (`5-fold CV R² = 0.774`, `Test R² = 0.760`), 41-fold Leave-One-House-Out zero-shot validation (`median R² = 0.653`), chronological stability evaluation, and 20-house low-voltage feeder Demand-Side Management (DSM) simulations reducing peak rebound by **31.8%** (up to **40.9%**). Connected to an accepted **ICET 2026** conference paper.
+
+---
+
+## Selected Additional Projects
+
+| Project | Domain | Key Verified Contribution |
 |---|---|---|
-| [`crc-pathassist`](https://github.com/mabdullah-younas/crc-pathassist) | Medical AI & Pathology | Local Gemma 4 (`ollama`), two-call anti-anchoring pipeline, deterministic `pT` & concordance validators, Pydantic v2, FastAPI, React 19 (`19` tests) |
-| [`precon-rebound-forecasting`](https://github.com/mabdullah-younas/precon-rebound-forecasting) | Smart-Grid Forecasting & Policy | PRECON 1-min smart meters (`2,756` outages, `41` houses), leak-free XGBoost + SHAP (`Test R² = 0.760`), 41-fold LOHO-CV (`median R² = 0.653`), db4 wavelets, DSM peak shaving (`-31.8%`) |
-| [`ai-genius`](https://github.com/mabdullah-younas/ai-genius) | AI Systems, RAG & MCP | Streaming Hybrid RAG (BM25 + 256-d Vector RRF, `16,986` chunks/s), native **MCP JSON-RPC 2.0 `stdio` server** + HTTP bridge, LRU cache (`281×` speedup), JWT rotation, Docker/CI |
-| [`vegetation-monitoring`](https://github.com/mabdullah-younas/vegetation-monitoring) | Earth Observation & Causal Inference | Sentinel-2 L2A Harmonized + Google Earth Engine, BACI Difference-in-Differences (bootstrap CIs), Mann–Kendall/Pettitt trends, RESTREND climate attribution, dual-mode Streamlit |
-| [`covid-anomaly-big-data`](https://github.com/mabdullah-younas/covid-anomaly-big-data) | Big Data & Anomaly Detection | 1.70M HHS hospital records, Polars/Zstd Parquet Medallion (`-87.9%`), past-only `shift(1)` features, hybrid Robust Z + Isolation Forest/LOF, synthetic shock validation |
-| [`pakistan-heart-disease-analytics`](https://github.com/mabdullah-younas/pakistan-heart-disease-analytics) | Applied Statistics & Clinical ML | Uncovered `58.2%` duplicate-row leakage (`368 → 154` unique), BH-FDR inference, low-VIF Logit/MNLogit (`max VIF = 1.89`), 5-fold CV, 4-module R/Shiny app |
+| [`vegetation-monitoring`](https://github.com/mabdullah-younas/vegetation-monitoring) | Earth Observation & Causal Inference | Sentinel-2 L2A Harmonized + Google Earth Engine suite for UGPP afforestation monitoring (`26,592 km²`); BACI DiD with bootstrap CIs, Mann–Kendall/Pettitt trends, RESTREND climate attribution, dual-mode Streamlit app (`12` passing unit tests) |
+| [`covid-anomaly-big-data`](https://github.com/mabdullah-younas/covid-anomaly-big-data) | Big Data & Anomaly Detection | Polars/Zstd Parquet Medallion pipeline on `1.70M` U.S. HHS hospital capacity rows (`-87.9%` size); past-only `shift(1)` features, hybrid Robust Z + Isolation Forest/LOF, synthetic shock validation, 6-section Streamlit dashboard |
+| [`pakistan-heart-disease-analytics`](https://github.com/mabdullah-younas/pakistan-heart-disease-analytics) | Applied Statistics & Clinical ML | Uncovered `58.2%` exact duplicate-row leakage (`368 → 154` unique patients) in Open Data Pakistan cohort; BH-FDR inference, low-VIF Logit/MNLogit (`max VIF = 1.89`), 5-fold CV (`HistGradientBoosting` ROC-AUC `0.867`), 4-module R/Shiny app (`4` passing tests) |
+| [`employee-attrition-statistical-modeling`](https://github.com/mabdullah-younas/employee-attrition-statistical-modeling) | Statistical Modelling & Fairness | Clean-room IBM HR (`n = 1,470`) study pairing BH-FDR inference, multivariable Logit (`McFadden R² = 0.253`), calibrated 5-fold CV (`ECE = 0.023`), and EEOC four-fifths / Equalized Odds audits (`10` passing tests) |
+| [`smart-health-emergency-triage`](https://github.com/mabdullah-younas/smart-health-emergency-triage) | Clinical Decision Support & Search | Pure-NumPy Mamdani fuzzy triage (`729/729` rules, 0 dead zones) + provably admissible/consistent A\* vs. Dijkstra emergency routing (`-49.99%` node expansions; `7` passing tests) |
 
 ---
 
-## Featured Projects by Domain
+## Research & Publications
 
-### AI Application Engineering & Medical AI
-- **[`ai-genius`](https://github.com/mabdullah-younas/ai-genius)** — Production-hardened Node.js/Express 5 AI backend combining streaming JSONL Hybrid RAG (Okapi BM25 + L2-normalized hashed vectors with Reciprocal Rank Fusion), near-duplicate suppression & token-budget context packing, a native **Model Context Protocol (MCP)** `stdio` JSON-RPC 2.0 server (`rag_search`, `rag_answer`, `rag_ingest`, `cache_metrics`), single-flight request coalescing, two-tier LRU+TTL caching (`281.2×` warm speedup), SHA-256 JWT refresh-token rotation with replay revocation, and Docker Compose + GitHub Actions CI.
-- **[`crc-pathassist`](https://github.com/mabdullah-younas/crc-pathassist)** — Privacy-preserving, offline colorectal cancer pathology research prototype running `gemma4:e4b` locally via Ollama. Decouples visual morphology extraction (Call 1) from staging concordance (Call 2) to mitigate anchoring bias, enforces Pydantic v2 schemas and deterministic Python `pT` consistency checks, and verifies core logic + temp-file cleanup with `19` passing `pytest` tests.
-- **[`smart-health-emergency-triage`](https://github.com/mabdullah-younas/smart-health-emergency-triage)** — Modular computational healthcare prototype pairing a complete $3^6 = 729$-rule Mamdani fuzzy inference engine (0 dead zones, vital-sign sensitivity curves) and a from-scratch A\* ambulance routing engine verified against Dijkstra's algorithm (`100%` exact optimal cost match, `-49.99%` average node expansions).
-
-### Time-Series Forecasting, Earth Observation & Big Data
-- **[`precon-rebound-forecasting`](https://github.com/mabdullah-younas/precon-rebound-forecasting)** — 8-stage smart-grid analytics framework on 1-minute PRECON residential meter data (`2,756` outage events across `41` active houses). Combines counterfactual baseline modeling, db4 wavelet & NILM sub-metering audits, leak-free XGBoost + SHAP (`5-fold CV R² = 0.774`, `Test R² = 0.760`), 41-fold Leave-One-House-Out zero-shot validation (`82.9%` of houses $\ge 0.50\ R^2$), chronological stability tests, and 20-house LV feeder Demand-Side Management (DSM) simulations reducing peak rebound by **31.8%** (up to **40.9%**).
-- **[`vegetation-monitoring`](https://github.com/mabdullah-younas/vegetation-monitoring)** — Sentinel-2 (`S2_SR_HARMONIZED`) and Google Earth Engine remote sensing suite monitoring afforestation recovery across four Punjab districts ($26{,}592\text{ km}^2$) and targeted UGPP plantation polygons (2019–2025) using radiometrically scaled spectral indices, BACI Difference-in-Differences against $500\text{–}2000\text{ m}$ control buffer rings, Mann–Kendall/Pettitt trends, RESTREND climate attribution (CHIRPS + ERA5-Land), and a dual-mode Streamlit dashboard.
-- **[`covid-anomaly-big-data`](https://github.com/mabdullah-younas/covid-anomaly-big-data)** — Polars/Parquet Medallion pipeline processing `1,698,334 × 94` U.S. HHS/CDC hospital capacity records (`2020–2024`). Resolves overlapping Friday/Sunday reporting series and `-999999` privacy sentinels, engineers perturbation-verified past-only rolling features, classifies `923,894` hospital-weeks into operational vs. reporting/DQ anomalies, validates hybrid sensitivity on `20,000` synthetic shocks (`88.7%–99.5%` recall on severe/extreme surges), and includes a 6-section Streamlit dashboard.
-
-### Applied Statistics, Calibration & Algorithmic Fairness
-- **[`pakistan-heart-disease-analytics`](https://github.com/mabdullah-younas/pakistan-heart-disease-analytics)** — Reproducible statistical inference and linked 4-module R/Shiny analytics on the Open Data Pakistan Heart Patients cohort. Audited and eliminated `214` exact duplicate rows (`58.2%`) that inflated naive CV metrics, delivering deduplicated BH-FDR inference, binary & multinomial logistic regression, leakage-free 5-fold CV (`HistGradientBoosting` Mortality ROC-AUC `0.867`), and risk-ordered PCA/K-Means phenotypes.
-- **[`employee-attrition-statistical-modeling`](https://github.com/mabdullah-younas/employee-attrition-statistical-modeling)** — Statistical inference, calibrated modeling, and subgroup fairness audit on the IBM HR Analytics benchmark (`n = 1,470`). Pairs Mann–Whitney/Chi-square + BH-FDR with multivariable Logit (`McFadden R² = 0.253`), calibrated 5-fold CV (`L2 LogisticRegression` ROC-AUC `0.831`, `ECE = 0.023`), and EEOC four-fifths / Equalized Odds audits across `Gender`, `AgeGroup`, and `MaritalStatus`.
+- **ICET 2026 (Accepted Conference Paper):** Post-outage residential electricity demand rebound forecasting, cross-house generalization, and demand-side management policy simulation on the PRECON smart-meter cohort. Associated code and figures: [`precon-rebound-forecasting`](https://github.com/mabdullah-younas/precon-rebound-forecasting) *(proceedings link / DOI will be added upon formal publication)*.
+- **Active Research Interests:** Local-first multimodal models for computational pathology, deterministic verification layers for clinical VLMs, uncertainty calibration, and leakage-free validation on small clinical cohorts.
 
 ---
 
-## Core Technical Stack
+## Professional Experience
 
-| Area | Tools & Methods |
-|---|---|
-| **Languages** | Python, JavaScript / TypeScript (Node.js), R, SQL |
-| **AI Engineering & Deployment** | Hybrid RAG (BM25 + Vector RRF), Model Context Protocol (MCP JSON-RPC 2.0), Ollama (Local VLMs/LLMs), FastAPI, Express 5, Pydantic v2, Docker / Docker Compose, GitHub Actions CI |
-| **Data, Time-Series & Big Data** | Polars, Pandas, NumPy, PyArrow, Parquet (Medallion architecture), Wavelets (db4), XGBoost, SHAP |
-| **Statistics, Fairness & Causal** | SciPy, Statsmodels, scikit-learn, BH-FDR, Logit/MNLogit, Probability Calibration, Algorithmic Fairness, Difference-in-Differences (BACI / DiD), Mann–Kendall / Pettitt, RESTREND |
-| **Geospatial & Visualization** | Google Earth Engine, Sentinel-2 L2A, MODIS LAI, CHIRPS, ERA5-Land, Streamlit, R/Shiny, React / Vite, Matplotlib, Seaborn, Plotly |
-| **Security & Verification** | JWT Refresh-Token Rotation, RBAC, Rate Limiting, `pytest`, `node:test`, MongoDB |
+- **Data Science Intern — Upscaling of Green Pakistan Programme (UGPP), Ministry of Climate Change & Environmental Coordination (2025)**  
+  Conducted multi-district Sentinel-2 and Google Earth Engine vegetation cover analysis across Punjab and targeted plantation sites, later engineered into the reproducible open-source evaluation suite [`vegetation-monitoring`](https://github.com/mabdullah-younas/vegetation-monitoring).
+
+---
+
+## Technical Expertise
+
+- **Languages:** Python, JavaScript / TypeScript (Node.js), R, SQL
+- **Medical AI & AI Engineering:** Ollama (local VLMs/LLMs), Hybrid RAG (BM25 + Vector RRF), Model Context Protocol (MCP), FastAPI, Express 5, Pydantic v2, React / Vite, Docker, GitHub Actions CI
+- **ML, Statistics & Time-Series:** scikit-learn, XGBoost, SHAP, SciPy, Statsmodels, Wavelets (db4), Probability Calibration, Algorithmic Fairness, Difference-in-Differences (BACI / DiD), Mann–Kendall / Pettitt
+- **Data & Geospatial:** Polars, Pandas, NumPy, PyArrow, Parquet (Medallion architecture), Google Earth Engine, Sentinel-2 L2A, Streamlit, R/Shiny
 
 ---
 
 ## Engineering & Research Standards
 
-- **Data Integrity First:** Automated deduplication, leakage perturbation checks, sentinel auditing, and strict in-fold preprocessing.
-- **Statistical Rigor:** Effect sizes, confidence intervals, multiple-testing control (BH-FDR), VIF diagnostics, cross-entity validation (LOHO-CV), and probability calibration.
-- **Systems & Deployment Depth:** Streaming ingestion, LRU caching, single-flight coalescing, MCP tool standardization, Dockerized services, and automated CI test suites.
-- **Transparent Limitations:** Explicit separation of observational association vs. causation, synthetic validation vs. real-world ground truth, and research prototypes vs. clinical tools.
+- **Data Integrity & Leakage Control:** Automated duplicate detection, strictly in-fold preprocessing, past-only temporal shifts, and entity-grouped validation (LOHO-CV).
+- **Statistical Rigor:** Effect sizes, confidence intervals, multiple-testing correction (BH-FDR), VIF diagnostics, and calibration metrics over headline accuracy.
+- **Reproducibility & Verification:** Scripted data ingestion, automated test suites (`pytest`, `unittest`, `node:test`), pinned/bounded environments, and explicit limitation disclosures.
 
 ---
 
 ## Contact
 
-- **GitHub:** [github.com/mabdullah-younas](https://github.com/mabdullah-younas)
 - **Email:** `mabdullah.younasr@gmail.com`
 - **LinkedIn:** [linkedin.com/in/muhammad-abdullah-younas-](https://www.linkedin.com/in/muhammad-abdullah-younas-)
+- **GitHub:** [github.com/mabdullah-younas](https://github.com/mabdullah-younas)
