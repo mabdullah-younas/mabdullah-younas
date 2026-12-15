@@ -6,7 +6,7 @@ I build reproducible, mathematically grounded AI and data science systems across
 
 ---
 
-## Flagship Repositories at a Glance (Recommended 6 Pinned)
+## Flagship Repositories at a Glance
 
 | Project | Domain | Core Methods & Verified Engineering |
 |---|---|---|
